@@ -11,7 +11,7 @@ namespace Constants {
 
     const float JUMP_SPEED = -500.f;
     const float GRAVITY = 500.f;
-    const float HORIZENTAL_SPEED = 100.f;
+    const float HORIZENTAL_SPEED = 250.f;
 
     // platform
     const float PLATFORM_WIDTH = 80.f;

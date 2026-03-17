@@ -13,16 +13,21 @@ Game::Game() :
 
         platforms.push_back(Platform(x, y));
     }
+    gameOver = false;
+    font.loadFromFile("fonts/ariblk.ttf");
 }
 
 void Game::run() {
     while (window.isOpen()) {
 
-        float dt = clock.restart().asSeconds();
         processEvents();
-        update(dt);
-        handle_scroll();
-        CollisionSystem::resolvePlayerPlatforms(player, platforms);
+
+        if (!gameOver) {
+            float dt = clock.restart().asSeconds();
+            update(dt);
+            handle_scroll();
+            CollisionSystem::resolvePlayerPlatforms(player, platforms);
+        }
         render();
     }
 }
@@ -39,6 +44,8 @@ void Game::processEvents() {
 
 void Game::update(float dt) {
     player.update(dt);
+    checkGameOver();
+    
 }
 
 void Game::render() {
@@ -47,8 +54,12 @@ void Game::render() {
         platform.render(window);
     }
     player.render(window);
+    if (gameOver)
+        handleGameOverText();
+    
     window.display();
 }
+
 
 void Game::handle_scroll() {
     if (player.getPosition().y < Constants::SCREEN_MIDDLE) {
@@ -97,3 +108,21 @@ sf::Vector2f Game::findTheHighestPlatPos(vector<Platform>& platforms) {
     return highestPos;
 }
 
+void Game::checkGameOver() {
+    if (player.getPosition().y > Constants::WINDOW_HEIGHT)
+        gameOver = true;
+}
+
+void Game::handleGameOverText() {
+    gameOverText.setFont(font);
+    gameOverText.setString("GAME OVER");
+    gameOverText.setCharacterSize(50);
+    sf::FloatRect TextBounds = gameOverText.getLocalBounds();
+    gameOverText.setOrigin(
+    TextBounds.left + TextBounds.width / 2.f,
+    TextBounds.top + TextBounds.height / 2.f
+    );
+    gameOverText.setPosition(Constants::WINDOW_WIDTH / 2.f, Constants::WINDOW_HEIGHT / 2.f);
+    window.clear();
+    window.draw(gameOverText);
+}

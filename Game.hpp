@@ -27,6 +27,17 @@ private:
     void handle_scroll();
     void regenPlatform(Platform& plat, std::vector<Platform>& platforms);
     sf::Vector2f findTheHighestPlatPos(std::vector<Platform>& platforms);
+
+    void checkGameOver();
+
+    // game states
+    bool gameOver;
+
+    sf::Font font;
+    sf::Text gameOverText;
+
+
+    void handleGameOverText();
 };
 
 
