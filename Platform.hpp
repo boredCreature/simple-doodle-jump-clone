@@ -1,0 +1,24 @@
+#ifndef PLATFORM_HPP
+#define PLATFORM_HPP
+
+#include <SFML/Graphics.hpp>
+
+
+class Platform {
+public:
+    Platform(float x, float y);
+    void update();
+    void render(sf::RenderWindow& window);
+    void move(float x, float y);
+    sf::FloatRect getBounds();
+    sf::Vector2f getPosition();
+    float getWidth();
+    void setPosition(float x, float y);
+
+private:
+    sf::RectangleShape rect;
+
+};
+
+
+#endif

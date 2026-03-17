@@ -1,0 +1,34 @@
+#ifndef GAME_HPP
+#define GAME_HPP
+
+#include <SFML/Graphics.hpp>
+#include "Player.hpp"
+#include "Platform.hpp"
+#include "CollisionSystem.hpp"
+#include "constatns.hpp"
+#include <vector>
+
+
+class Game {
+public:
+    Game();
+    void run();
+private:
+    sf::RenderWindow window;
+    sf::Clock clock;
+    Player player;
+
+    std::vector<Platform> platforms;
+
+    void processEvents();
+    void update(float dt);
+    void render();
+
+    void handle_scroll();
+    void regenPlatform(Platform& plat, std::vector<Platform>& platforms);
+    sf::Vector2f findTheHighestPlatPos(std::vector<Platform>& platforms);
+};
+
+
+
+#endif
