@@ -1,0 +1,29 @@
+#ifndef PLAYER_HPP
+#define PLAYER_HPP
+
+#include <SFML/Graphics.hpp>
+
+class Player {
+public:
+    Player(float x, float y);
+
+    void handle_input();
+    void update(float dt);
+    void render(sf::RenderWindow& window);
+    void jump();
+    sf::FloatRect getBounds();
+    float getVelY();
+    sf::Vector2f getPrivousPos();
+    void setPosition(float x, float y);
+    sf::Vector2f getPosition();
+private:
+    sf::RectangleShape rect;
+    sf::Vector2f velocity;
+    sf::Vector2f previousPos;
+    float speed;
+    float gravity;
+
+    
+};
+
+#endif

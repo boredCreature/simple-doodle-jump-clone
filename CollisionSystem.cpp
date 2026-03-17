@@ -1,0 +1,22 @@
+#include "CollisionSystem.hpp"
+
+void CollisionSystem::resolvePlayerPlatforms(
+    Player& player,
+    std::vector<Platform>& platforms)
+{
+    sf::FloatRect playerBounds = player.getBounds();
+
+    for (auto& platform : platforms) {
+        sf::FloatRect platBounds = platform.getBounds();
+
+        if (playerBounds.intersects(platBounds)) {
+            float prevPlayerBottom = player.getPrivousPos().y + player.getBounds().height;
+            float platTop = platBounds.top;
+
+            if (player.getVelY() > 0 && prevPlayerBottom <= platTop) {
+                player.setPosition(playerBounds.left, platTop - playerBounds.height);
+                player.jump();
+            }
+        }
+    }   
+}
