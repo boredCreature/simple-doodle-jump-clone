@@ -7,6 +7,7 @@
 #include "CollisionSystem.hpp"
 #include "constatns.hpp"
 #include <vector>
+#include <string>
 
 
 class Game {
@@ -18,15 +19,15 @@ private:
     sf::Clock clock;
     Player player;
 
-    std::vector<Platform> platforms;
+    std::vector<Platform*> platforms;
 
     void processEvents();
     void update(float dt);
     void render();
 
     void handle_scroll();
-    void regenPlatform(Platform& plat, std::vector<Platform>& platforms);
-    sf::Vector2f findTheHighestPlatPos(std::vector<Platform>& platforms);
+    void regenPlatform(Platform* plat, std::vector<Platform*>& platforms);
+    sf::Vector2f findTheHighestPlatPos(std::vector<Platform*>& platforms);
 
     void checkGameOver();
 
@@ -35,9 +36,14 @@ private:
 
     sf::Font font;
     sf::Text gameOverText;
+    sf::Text scoreText;
 
 
     void handleGameOverText();
+    void showText(sf::Text& text, std::string message, int charSize, sf::Vector2f pos);
+    void renderGameOver();
+
+    void restart();
 };
 
 

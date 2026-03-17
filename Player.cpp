@@ -8,6 +8,7 @@ Player::Player(float x, float y) : velocity(0.f, 0.f)
     rect.setPosition(x, y);
     speed = Constants::HORIZENTAL_SPEED;
     gravity = Constants::GRAVITY;
+    score = 0;
 }
 
 
@@ -40,6 +41,7 @@ sf::FloatRect Player::getBounds() {
 
 void Player::jump() {
     velocity.y = -500.f;
+    score += 1;
 }
 
 void Player::wrap() {
@@ -69,3 +71,7 @@ sf::Vector2f Player::getPosition() {
     return rect.getPosition();
 }
 
+
+void Player::reset() {
+    // player.
+}

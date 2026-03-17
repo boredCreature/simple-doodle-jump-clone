@@ -1,6 +1,8 @@
 #include <iostream>
 #include "Game.hpp"
 #include "constatns.hpp"
+#include "Utils.hpp"
+#include "MovingPlatform.hpp"
 using namespace std;
 
 Game::Game() :
@@ -11,11 +13,21 @@ Game::Game() :
         float x = 50 + i * 60;
         float y = 550 - i * 100;
 
-        platforms.push_back(Platform(x, y));
+        platforms.push_back(new Platform(x, y));
     }
+
+    platforms.push_back(new MovingPlatform(100, 300));
+    platforms.push_back(new MovingPlatform(150, 100));
+
+
     gameOver = false;
     font.loadFromFile("fonts/ariblk.ttf");
 }
+
+void Game::restart() {
+    // player.reset()
+}
+
 
 void Game::run() {
     while (window.isOpen()) {
@@ -44,19 +56,23 @@ void Game::processEvents() {
 
 void Game::update(float dt) {
     player.update(dt);
+    for (Platform* plat : platforms) {
+        plat->update(dt);
+    }
     checkGameOver();
     
 }
 
 void Game::render() {
     window.clear();
-    for (auto platform : platforms) {
-        platform.render(window);
+
+    for (auto* platform : platforms) {
+        platform->render(window);
     }
+
     player.render(window);
-    if (gameOver)
-        handleGameOverText();
-    
+    if (gameOver) 
+        renderGameOver();
     window.display();
 }
 
@@ -64,19 +80,19 @@ void Game::render() {
 void Game::handle_scroll() {
     if (player.getPosition().y < Constants::SCREEN_MIDDLE) {
         float height_diff = Constants::SCREEN_MIDDLE - player.getPosition().y;
-        for (auto& plat : platforms) {
+        for (auto* plat : platforms) {
 
             if (height_diff > 0)
-                plat.move(0, height_diff);
+                plat->move(0, height_diff);
 
-            if (plat.getPosition().y > Constants::WINDOW_HEIGHT) 
+            if (plat->getPosition().y > Constants::WINDOW_HEIGHT) 
                 regenPlatform(plat, platforms);
         }
         player.setPosition(player.getPosition().x, Constants::SCREEN_MIDDLE);
     }
 }
 
-void Game::regenPlatform(Platform& plat, std::vector<Platform>& platforms) {
+void Game::regenPlatform(Platform* plat, std::vector<Platform*>& platforms) {
 
     sf::Vector2f highestPlatPos = findTheHighestPlatPos(platforms);
 
@@ -93,16 +109,16 @@ void Game::regenPlatform(Platform& plat, std::vector<Platform>& platforms) {
     if (new_x < 0) new_x = 0;
     if (new_x > maxX) new_x = maxX;
 
-    plat.setPosition(new_x, new_y);
+    plat->setPosition(new_x, new_y);
 }
 
 
-sf::Vector2f Game::findTheHighestPlatPos(vector<Platform>& platforms) {
+sf::Vector2f Game::findTheHighestPlatPos(vector<Platform*>& platforms) {
     sf::Vector2f highestPos(Constants::WINDOW_WIDTH, Constants::WINDOW_HEIGHT);
-    for (auto& plat : platforms) {
-        float platY = plat.getPosition().y;
+    for (auto* plat : platforms) {
+        float platY = plat->getPosition().y;
         if (platY < highestPos.y) {
-            highestPos = plat.getPosition();
+            highestPos = plat->getPosition();
         }
     }
     return highestPos;
@@ -113,16 +129,19 @@ void Game::checkGameOver() {
         gameOver = true;
 }
 
-void Game::handleGameOverText() {
-    gameOverText.setFont(font);
-    gameOverText.setString("GAME OVER");
-    gameOverText.setCharacterSize(50);
-    sf::FloatRect TextBounds = gameOverText.getLocalBounds();
-    gameOverText.setOrigin(
-    TextBounds.left + TextBounds.width / 2.f,
-    TextBounds.top + TextBounds.height / 2.f
-    );
-    gameOverText.setPosition(Constants::WINDOW_WIDTH / 2.f, Constants::WINDOW_HEIGHT / 2.f);
-    window.clear();
-    window.draw(gameOverText);
+void Game::showText(sf::Text& text, string message, int charSize, sf::Vector2f pos) {
+    text.setFont(font);
+    text.setString(message);
+    text.setCharacterSize(charSize);
+    text.setFillColor(sf::Color::White);
+    text.setPosition(pos);
+    window.draw(text);
+}
+
+void Game::renderGameOver() {
+        centerTextOrigin(gameOverText);
+        showText(gameOverText, "GAME OVER", 50,
+        sf::Vector2f(Constants::WINDOW_WIDTH / 2.f, Constants::WINDOW_HEIGHT / 2.f));
+        centerTextOrigin(scoreText);
+        showText(scoreText, "SCORE: " + std::to_string(player.getScore()), 50, sf::Vector2f(300, 100));
 }

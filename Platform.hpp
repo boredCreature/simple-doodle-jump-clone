@@ -7,7 +7,7 @@
 class Platform {
 public:
     Platform(float x, float y);
-    void update();
+    virtual void update(float dt);
     void render(sf::RenderWindow& window);
     void move(float x, float y);
     sf::FloatRect getBounds();

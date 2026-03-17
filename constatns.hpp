@@ -1,5 +1,6 @@
 #pragma once
 
+
 namespace Constants {
     const float WINDOW_WIDTH = 600.f;
     const float WINDOW_HEIGHT = 800.f;
@@ -17,8 +18,6 @@ namespace Constants {
     const float PLATFORM_WIDTH = 80.f;
     const float PLATFORM_HEIGHT = 20.f;
 
-
-
     // physics formula for maximum jump calculated off of jump speed and gravity
     const float MAX_PLATFORM_GAP = (JUMP_SPEED * JUMP_SPEED) / (2 * GRAVITY);
     const float MIN_PLATFORM_GAP = 80.f;
@@ -26,6 +25,8 @@ namespace Constants {
     const float MAX_AIR_TIME = 2 * (-JUMP_SPEED / GRAVITY);
     // another phsyics formula 
     const float MAX_HORIZENTAL_MOVE = HORIZENTAL_SPEED * MAX_AIR_TIME;
+    
+
     
      
 }

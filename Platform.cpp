@@ -7,7 +7,7 @@ Platform::Platform(float x, float y) {
     rect.setPosition(x, y);
 }
 
-void Platform::update() {
+void Platform::update(float dt) {
 
 }
 
