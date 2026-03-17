@@ -12,17 +12,21 @@ public:
     void render(sf::RenderWindow& window);
     void jump();
     void wrap();
+    void reset();
     sf::FloatRect getBounds();
     float getVelY();
     sf::Vector2f getPrivousPos();
     void setPosition(float x, float y);
     sf::Vector2f getPosition();
+    int getScore() {return score; }
 private:
     sf::RectangleShape rect;
     sf::Vector2f velocity;
     sf::Vector2f previousPos;
     float speed;
     float gravity;
+
+    float score;
 
     
 };

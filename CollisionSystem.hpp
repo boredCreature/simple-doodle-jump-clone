@@ -1,3 +1,6 @@
+#ifndef COLLISIONSYSTEM_HPP
+#define COLLISIONSYSTEM_HPP
+
 #include "Platform.hpp"
 #include "Player.hpp"
 #include <vector>
@@ -6,5 +9,7 @@ class CollisionSystem {
 public:
     static void resolvePlayerPlatforms(
         Player& player,
-        std::vector<Platform>& platforms);
+        std::vector<Platform*> platforms);
 };
+
+#endif

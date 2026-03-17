@@ -1,0 +1,13 @@
+#pragma once
+
+#include "Platform.hpp"
+
+class MovingPlatform : public Platform {
+public:
+    MovingPlatform(float x, float y);
+
+    virtual void update(float dt);
+
+private:
+    float speed;
+};

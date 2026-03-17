@@ -1,0 +1,19 @@
+#include "MovingPlatform.hpp"
+#include "constatns.hpp"
+
+
+MovingPlatform::MovingPlatform(float x, float y)
+    : Platform(x, y)
+{
+    speed = 80.f;
+}
+
+void MovingPlatform::update(float dt) {
+    move(speed * dt, 0);
+
+    if (getPosition().x < 0 ||
+        getPosition().x > Constants::WINDOW_WIDTH - Constants::PLATFORM_WIDTH)
+    {
+        speed = -speed;
+    }
+} 
