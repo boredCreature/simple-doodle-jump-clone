@@ -11,6 +11,7 @@ public:
     void update(float dt);
     void render(sf::RenderWindow& window);
     void jump();
+    void wrap();
     sf::FloatRect getBounds();
     float getVelY();
     sf::Vector2f getPrivousPos();
