@@ -7,8 +7,14 @@ using namespace std;
 
 Game::Game() :
     window(sf::VideoMode(Constants::WINDOW_WIDTH, Constants::WINDOW_HEIGHT), "doodle jump"),
-    player(300.f, 200.f)
+    player(Constants::PLAYER_INITIAL_POS.x, Constants::PLAYER_INITIAL_POS.y)
 {   
+    genPlatforms();
+    gameOver = false;
+    font.loadFromFile("fonts/ariblk.ttf");
+}
+
+void Game::genPlatforms() {
     for (int i = 0; i < 6; i++) {
         float x = 50 + i * 60;
         float y = 550 - i * 100;
@@ -18,14 +24,16 @@ Game::Game() :
 
     platforms.push_back(new MovingPlatform(100, 300));
     platforms.push_back(new MovingPlatform(150, 100));
-
-
-    gameOver = false;
-    font.loadFromFile("fonts/ariblk.ttf");
 }
 
 void Game::restart() {
-    // player.reset()
+    player.reset(Constants::PLAYER_INITIAL_POS.x, Constants::PLAYER_INITIAL_POS.y);
+    for (Platform* plat : platforms) {
+        delete plat;
+    }
+    platforms.clear();
+    genPlatforms();
+    gameOver = false;
 }
 
 
@@ -33,12 +41,16 @@ void Game::run() {
     while (window.isOpen()) {
 
         processEvents();
-
+        float dt = clock.restart().asSeconds();
         if (!gameOver) {
-            float dt = clock.restart().asSeconds();
             update(dt);
             handle_scroll();
             CollisionSystem::resolvePlayerPlatforms(player, platforms);
+        }
+        else {
+            if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) {
+                restart();
+            }
         }
         render();
     }

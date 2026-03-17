@@ -14,9 +14,12 @@ public:
     sf::Vector2f getPosition();
     float getWidth();
     void setPosition(float x, float y);
+    sf::Vector2f getInitialPos() {return initalPos;}
 
 private:
     sf::RectangleShape rect;
+
+    sf::Vector2f initalPos;
 
 };
 

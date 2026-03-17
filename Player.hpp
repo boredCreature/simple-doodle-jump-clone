@@ -12,7 +12,7 @@ public:
     void render(sf::RenderWindow& window);
     void jump();
     void wrap();
-    void reset();
+    void reset(float x, float y);
     sf::FloatRect getBounds();
     float getVelY();
     sf::Vector2f getPrivousPos();

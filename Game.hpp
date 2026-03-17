@@ -44,6 +44,7 @@ private:
     void renderGameOver();
 
     void restart();
+    void genPlatforms();
 };
 
 

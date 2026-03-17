@@ -1,11 +1,17 @@
 #include "Player.hpp"
 #include "constatns.hpp"
 
-Player::Player(float x, float y) : velocity(0.f, 0.f)
+Player::Player(float x, float y)
 {
+    reset(x, y);
+}
+
+
+void Player::reset(float x, float y) {
     rect.setSize(sf::Vector2f(Constants::PLAYER_WIDTH, Constants::PLAYER_HEIGHT));
     rect.setFillColor(sf::Color::Green);
     rect.setPosition(x, y);
+    velocity = sf::Vector2f(0.f, 0.f);
     speed = Constants::HORIZENTAL_SPEED;
     gravity = Constants::GRAVITY;
     score = 0;
@@ -72,6 +78,3 @@ sf::Vector2f Player::getPosition() {
 }
 
 
-void Player::reset() {
-    // player.
-}

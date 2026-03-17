@@ -1,6 +1,5 @@
 #pragma once
 
-
 namespace Constants {
     const float WINDOW_WIDTH = 600.f;
     const float WINDOW_HEIGHT = 800.f;
@@ -9,6 +8,7 @@ namespace Constants {
     // player
     const float PLAYER_WIDTH = 40.f;
     const float PLAYER_HEIGHT = 40.f;
+    const sf::Vector2f PLAYER_INITIAL_POS(300.f, 200.f);
 
     const float JUMP_SPEED = -500.f;
     const float GRAVITY = 500.f;
