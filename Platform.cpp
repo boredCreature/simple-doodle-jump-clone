@@ -1,4 +1,5 @@
 #include "Platform.hpp"
+#include "Player.hpp"
 #include "constatns.hpp"
 
 Platform::Platform(float x, float y) {
@@ -17,12 +18,20 @@ void Platform::render(sf::RenderWindow& window) {
     window.draw(rect);
 }
 
+void Platform::onLandPlayer(Player& player) {
+    player.jump();
+}
+
 sf::FloatRect Platform::getBounds() {
     return rect.getGlobalBounds();
 }
 
 void Platform::move(float x, float y) {
     rect.move(sf::Vector2f(x, y));
+}
+
+void Platform::reset() {
+    
 }
 
 
@@ -36,5 +45,9 @@ float Platform::getWidth() {
 
 void Platform::setPosition(float x, float y) {
     rect.setPosition(sf::Vector2f(x, y));
+}
+
+void Platform::setColor(sf::Color color) {
+    rect.setFillColor(color);
 }
 
