@@ -16,6 +16,13 @@ Game::Game() :
 
 }
 
+Game::~Game() {
+    for (Platform* plat : platforms) {
+        delete plat;
+    }
+}
+
+
 void Game::textsInit() {
 
     font.loadFromFile("fonts/ariblk.ttf");
@@ -43,10 +50,17 @@ void Game::genPlatforms() {
         platforms.push_back(new Platform(x, y));
     }
 
-    platforms.push_back(new MovingPlatform(100, 300));
+    platforms.push_back(new MovingPlatform(50, 300));
     platforms.push_back(new MovingPlatform(150, 100));
     
     platforms.push_back(new BreakablePlatform(300, 150));
+
+
+    Platform* platform = new Platform(10, 200);
+    platform->setOnSpring();
+    platforms.push_back(platform);
+
+
 }
 
 void Game::restart() {
@@ -68,6 +82,7 @@ void Game::run() {
         if (!gameOver) {
             update(dt);
             handle_scroll();
+            CollisionSystem::resolvePlayerSpring(player, platforms);
             CollisionSystem::resolvePlayerPlatforms(player, platforms);
         }
         else {
