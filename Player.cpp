@@ -6,18 +6,6 @@ Player::Player(float x, float y)
     reset(x, y);
 }
 
-
-void Player::reset(float x, float y) {
-    rect.setSize(sf::Vector2f(Constants::PLAYER_WIDTH, Constants::PLAYER_HEIGHT));
-    rect.setFillColor(sf::Color::Green);
-    rect.setPosition(x, y);
-    velocity = sf::Vector2f(0.f, 0.f);
-    speed = Constants::HORIZENTAL_SPEED;
-    gravity = Constants::GRAVITY;
-    score = 0;
-}
-
-
 void Player::handle_input() {
 
     velocity.x = 0;
@@ -25,7 +13,7 @@ void Player::handle_input() {
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right))
         velocity.x = speed;
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left))
-        velocity.x = -speed;                         // <- should subtract
+        velocity.x = -speed;                         
 }
 
 
@@ -47,7 +35,6 @@ sf::FloatRect Player::getBounds() {
 
 void Player::jump() {
     velocity.y = -500.f;
-    score += 1;
 }
 
 void Player::wrap() {
@@ -59,6 +46,19 @@ void Player::wrap() {
     if (rect.getPosition().x > Constants::WINDOW_WIDTH) {
         rect.setPosition(-length, rect.getPosition().y);
     }
+}
+
+void Player::reset(float x, float y) {
+    rect.setSize(sf::Vector2f(Constants::PLAYER_WIDTH, Constants::PLAYER_HEIGHT));
+    rect.setFillColor(sf::Color::Green);
+    rect.setPosition(x, y);
+    velocity = sf::Vector2f(0.f, 0.f);
+    speed = Constants::HORIZENTAL_SPEED;
+    gravity = Constants::GRAVITY;
+}
+
+void Player::addScore(float amount) {
+    score += amount;
 }
 
 float Player::getVelY() {

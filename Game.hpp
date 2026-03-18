@@ -36,6 +36,7 @@ private:
 
     sf::Font font;
     sf::Text gameOverText;
+    sf::Text gameOverScoreText;
     sf::Text scoreText;
 
 
@@ -45,6 +46,10 @@ private:
 
     void restart();
     void genPlatforms();
+
+
+    void UIRender();
+    void textsInit();
 };
 
 

@@ -6,7 +6,7 @@ void CollisionSystem::resolvePlayerPlatforms(
 {
     sf::FloatRect playerBounds = player.getBounds();
 
-    for (auto& platform : platforms) {
+    for (auto* platform : platforms) {
         sf::FloatRect platBounds = platform->getBounds();
 
         if (playerBounds.intersects(platBounds)) {
@@ -15,7 +15,7 @@ void CollisionSystem::resolvePlayerPlatforms(
 
             if (player.getVelY() > 0 && prevPlayerBottom <= platTop) {
                 player.setPosition(playerBounds.left, platTop - playerBounds.height);
-                player.jump();
+                platform->onLandPlayer(player);
             }
         }
     }   

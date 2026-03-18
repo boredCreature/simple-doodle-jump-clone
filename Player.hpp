@@ -13,6 +13,7 @@ public:
     void jump();
     void wrap();
     void reset(float x, float y);
+    void addScore(float amount);
     sf::FloatRect getBounds();
     float getVelY();
     sf::Vector2f getPrivousPos();
@@ -27,7 +28,6 @@ private:
     float gravity;
 
     float score;
-
     
 };
 
