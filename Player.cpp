@@ -37,6 +37,10 @@ void Player::jump() {
     velocity.y = -500.f;
 }
 
+void Player::springJump() {
+    velocity.y = - 800.f;
+}
+
 void Player::wrap() {
     float length = rect.getSize().x;
     if (rect.getPosition().x + length < 0) {

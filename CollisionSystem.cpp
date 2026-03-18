@@ -20,3 +20,16 @@ void CollisionSystem::resolvePlayerPlatforms(
         }
     }   
 }
+
+void CollisionSystem::resolvePlayerSpring(
+    Player& player,
+    std::vector<Platform*> platforms
+)
+
+{
+    for (Platform* plat : platforms) {
+        plat->handleSpringCollision(player);
+    }
+}
+
+

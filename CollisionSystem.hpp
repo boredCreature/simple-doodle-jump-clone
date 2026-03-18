@@ -10,6 +10,12 @@ public:
     static void resolvePlayerPlatforms(
         Player& player,
         std::vector<Platform*> platforms);
+    
+    static void resolvePlayerSpring(
+        Player& player,
+        std::vector<Platform*> platforms
+    );
+    
 };
 
 #endif

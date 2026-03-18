@@ -11,6 +11,7 @@ public:
     void update(float dt);
     void render(sf::RenderWindow& window);
     void jump();
+    void springJump();
     void wrap();
     void reset(float x, float y);
     void addScore(float amount);
