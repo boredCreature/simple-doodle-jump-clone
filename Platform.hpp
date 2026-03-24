@@ -21,10 +21,11 @@ public:
     sf::Vector2f getPosition();
     float getWidth();
     void setPosition(float x, float y);
-    void setColor(sf::Color color);
 
+protected:
+    sf::Texture texture;
+    sf::Sprite sprite;
 private:
-    sf::RectangleShape rect;
     Spring* spring = nullptr;
 
 };

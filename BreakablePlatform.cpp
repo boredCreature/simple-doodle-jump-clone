@@ -6,7 +6,10 @@
 BreakablePlatform::BreakablePlatform(float x, float y)
     : Platform(x, y)
 {
-    setColor(sf::Color::Red);   
+    texture.loadFromFile("assets/broken_platform.png");
+    sprite.setTexture(texture, true);
+    float scale = Constants::PLATFORM_WIDTH / sprite.getLocalBounds().width;
+    sprite.setScale(scale, scale);
     fallSpeed = 0.f;
     isBroke = false;
 }

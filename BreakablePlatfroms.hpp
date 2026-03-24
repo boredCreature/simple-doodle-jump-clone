@@ -1,7 +1,4 @@
 #include "Platform.hpp"
-
-
-
 class Player;
 
 class BreakablePlatform : public Platform {
@@ -16,6 +13,7 @@ private:
     // states
     bool isBroke;
     
+    sf::Texture brokenTexture;
     float fallSpeed;
 
 };

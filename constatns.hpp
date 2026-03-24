@@ -6,9 +6,10 @@ namespace Constants {
     const float SCREEN_MIDDLE = 400.f;
 
     // player
-    const float PLAYER_WIDTH = 40.f;
-    const float PLAYER_HEIGHT = 40.f;
+    const float PLAYER_WIDTH = 70.f;
+    const float PLAYER_HEIGHT = 70.f;
     const sf::Vector2f PLAYER_INITIAL_POS(300.f, 200.f);
+
 
     const float JUMP_SPEED = -500.f;
     const float GRAVITY = 500.f;
@@ -18,6 +19,10 @@ namespace Constants {
     const float PLATFORM_WIDTH = 80.f;
     const float PLATFORM_HEIGHT = 20.f;
 
+    // spring on platform
+    const float SPRING_WIDTH = 20.f;
+    const float SPRING_HEIGHT = 30.f;
+
     // physics formula for maximum jump calculated off of jump speed and gravity
     const float MAX_PLATFORM_GAP = (JUMP_SPEED * JUMP_SPEED) / (2 * GRAVITY);
     const float MIN_PLATFORM_GAP = 80.f;
@@ -25,6 +30,8 @@ namespace Constants {
     const float MAX_AIR_TIME = 2 * (-JUMP_SPEED / GRAVITY);
     // another phsyics formula 
     const float MAX_HORIZENTAL_MOVE = HORIZENTAL_SPEED * MAX_AIR_TIME;
+
+    const int NUM_OF_PLATFORMS_TYPE = 3;
     
 
     
