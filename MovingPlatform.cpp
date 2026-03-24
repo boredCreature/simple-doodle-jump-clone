@@ -5,6 +5,8 @@
 MovingPlatform::MovingPlatform(float x, float y)
     : Platform(x, y)
 {
+    texture.loadFromFile("assets/moving_platform.png");
+    sprite.setTexture(texture, true);
     speed = 80.f;
 }
 

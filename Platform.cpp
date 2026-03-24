@@ -5,9 +5,12 @@
 #include <iostream>
 
 Platform::Platform(float x, float y) {
-    rect.setSize(sf::Vector2f(Constants::PLATFORM_WIDTH,Constants::PLATFORM_HEIGHT));
-    rect.setFillColor(sf::Color::Blue);
-    rect.setPosition(x, y);
+    texture.loadFromFile("assets/normal_platform.png");
+    sprite.setTexture(texture);
+    float scaleX = Constants::PLATFORM_WIDTH / sprite.getLocalBounds().width;
+    float scaleY = Constants::PLATFORM_HEIGHT / sprite.getLocalBounds().height;
+    sprite.setScale(scaleX, scaleY);
+    sprite.setPosition(x, y);
 }
 
 Platform::~Platform() {
@@ -20,7 +23,7 @@ void Platform::update(float dt) {
 }
 
 void Platform::render(sf::RenderWindow& window) {
-    window.draw(rect);
+    window.draw(sprite);
     if (spring != nullptr)
         spring->render(window);
 }
@@ -30,11 +33,11 @@ void Platform::onLandPlayer(Player& player) {
 }
 
 sf::FloatRect Platform::getBounds() {
-    return rect.getGlobalBounds();
+    return sprite.getGlobalBounds();
 }
 
 void Platform::move(float x, float y) {
-    rect.move(sf::Vector2f(x, y));
+    sprite.move(sf::Vector2f(x, y));
     if (spring != nullptr) {
         spring->move(x, y);
     }
@@ -49,7 +52,7 @@ void Platform::reset() {
 
 void Platform::setOnSpring() {
     float springX = getBounds().left + getBounds().width / 2.f;
-    float springY = getBounds().top - 30.f;
+    float springY = getBounds().top - Constants::SPRING_HEIGHT / 2.f;
     spring = new Spring(springX, springY);
 
 }
@@ -62,15 +65,15 @@ void Platform::handleSpringCollision(Player& player) {
 
 
 sf::Vector2f Platform::getPosition() {
-    return rect.getPosition();
+    return sprite.getPosition();
 }
 
 float Platform::getWidth() {
-    return rect.getSize().x;
+    return texture.getSize().x;
 }
 
 void Platform::setPosition(float x, float y) {
-    rect.setPosition(sf::Vector2f(x, y));
+    sprite.setPosition(sf::Vector2f(x, y));
 
     if (spring != nullptr) {
         float springX = getBounds().left + getBounds().width / 2.f;
@@ -80,7 +83,4 @@ void Platform::setPosition(float x, float y) {
     }
 }
 
-void Platform::setColor(sf::Color color) {
-    rect.setFillColor(color);
-}
 

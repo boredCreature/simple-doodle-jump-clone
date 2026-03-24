@@ -22,7 +22,11 @@ public:
     sf::Vector2f getPosition();
     int getScore() {return score; }
 private:
-    sf::RectangleShape rect;
+    // sf::RectangleShape rect;
+
+    sf::Image image;
+    sf::Texture playerTexture;
+    sf::Sprite playerSprite;
     sf::Vector2f velocity;
     sf::Vector2f previousPos;
     float speed;

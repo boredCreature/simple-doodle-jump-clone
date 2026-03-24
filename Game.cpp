@@ -10,6 +10,8 @@ Game::Game() :
     window(sf::VideoMode(Constants::WINDOW_WIDTH, Constants::WINDOW_HEIGHT), "doodle jump"),
     player(Constants::PLAYER_INITIAL_POS.x, Constants::PLAYER_INITIAL_POS.y)
 {   
+    backgroundTexture.loadFromFile("assets/background.png");
+    background.setTexture(backgroundTexture);
     genPlatforms();
     textsInit();
     gameOver = false;
@@ -59,8 +61,6 @@ void Game::genPlatforms() {
     Platform* platform = new Platform(10, 200);
     platform->setOnSpring();
     platforms.push_back(platform);
-
-
 }
 
 void Game::restart() {
@@ -115,6 +115,7 @@ void Game::update(float dt) {
 
 void Game::render() {
     window.clear();
+    window.draw(background);
 
     for (auto* platform : platforms) {
         platform->render(window);

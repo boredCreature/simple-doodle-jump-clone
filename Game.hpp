@@ -26,6 +26,9 @@ private:
     void update(float dt);
     void render();
 
+    Platform* createRandomPlatform(float x, float y);
+    void genPlatforms();
+
     void handle_scroll();
     void regenPlatform(Platform* plat, std::vector<Platform*>& platforms);
     sf::Vector2f findTheHighestPlatPos(std::vector<Platform*>& platforms);
@@ -46,11 +49,13 @@ private:
     void renderGameOver();
 
     void restart();
-    void genPlatforms();
 
 
     void UIRender();
     void textsInit();
+
+    sf::Texture backgroundTexture;
+    sf::Sprite background;
 };
 
 
