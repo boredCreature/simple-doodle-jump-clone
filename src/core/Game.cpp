@@ -45,25 +45,6 @@ void Game::textsInit() {
     scoreText.setPosition(10, 10);
 }
 
-// void Game::genPlatforms() {
-//     for (int i = 0; i < 6; i++) {
-//         float x = 50 + i * 60;
-//         float y = 550 - i * 100;
-
-//         platforms.push_back(new Platform(x, y));
-//     }
-
-//     platforms.push_back(new MovingPlatform(50, 300));
-//     platforms.push_back(new MovingPlatform(150, 100));
-    
-//     platforms.push_back(new BreakablePlatform(300, 150));
-
-
-//     Platform* platform = new Platform(10, 200);
-//     platform->setOnSpring();
-//     platforms.push_back(platform);
-// }
-
 void Game::genPlatforms() {
     std::random_device rd;
     std::mt19937 gen(rd());
@@ -93,7 +74,7 @@ void Game::genPlatforms() {
 
         if (newX < 0)
             newX = 0;
-        if (newX > Constants::WINDOW_WIDTH)
+        if (newX > Constants::WINDOW_WIDTH - Constants::PLATFORM_WIDTH)
             newX = Constants::WINDOW_WIDTH - Constants::PLATFORM_WIDTH;
 
         double prob = distType(gen);
