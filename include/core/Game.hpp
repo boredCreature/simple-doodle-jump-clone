@@ -5,6 +5,7 @@
 #include "Player.hpp"
 #include "Platform.hpp"
 #include "CollisionSystem.hpp"
+#include "Enemy.hpp"
 #include "constatns.hpp"
 #include <vector>
 #include <string>
@@ -21,6 +22,7 @@ private:
     Player player;
 
     std::vector<Platform*> platforms;
+    std::vector<Enemy*> enemies;
 
     void processEvents();
     void update(float dt);
