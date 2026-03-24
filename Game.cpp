@@ -1,4 +1,5 @@
 #include <iostream>
+#include <random>
 #include "Game.hpp"
 #include "constatns.hpp"
 #include "Utils.hpp"
@@ -44,23 +45,81 @@ void Game::textsInit() {
     scoreText.setPosition(10, 10);
 }
 
-void Game::genPlatforms() {
-    for (int i = 0; i < 6; i++) {
-        float x = 50 + i * 60;
-        float y = 550 - i * 100;
+// void Game::genPlatforms() {
+//     for (int i = 0; i < 6; i++) {
+//         float x = 50 + i * 60;
+//         float y = 550 - i * 100;
 
-        platforms.push_back(new Platform(x, y));
+//         platforms.push_back(new Platform(x, y));
+//     }
+
+//     platforms.push_back(new MovingPlatform(50, 300));
+//     platforms.push_back(new MovingPlatform(150, 100));
+    
+//     platforms.push_back(new BreakablePlatform(300, 150));
+
+
+//     Platform* platform = new Platform(10, 200);
+//     platform->setOnSpring();
+//     platforms.push_back(platform);
+// }
+
+void Game::genPlatforms() {
+    std::random_device rd;
+    std::mt19937 gen(rd());
+
+    std::uniform_real_distribution<> distHeight(Constants::MIN_PLATFORM_GAP, Constants::MAX_PLATFORM_GAP);
+    std::uniform_real_distribution<> distXOffset(-Constants::MAX_HORIZENTAL_MOVE, Constants::MAX_HORIZENTAL_MOVE);
+    std::uniform_real_distribution<> springChance(0, 1);
+    std::uniform_real_distribution<> distType(0, 1);
+
+    float playerX = player.getPosition().x;
+    float playerY = player.getPosition().y;
+
+    float startPlatformY = playerY + 30.f;
+
+    Platform* firstPlat = new Platform(playerX, startPlatformY);
+    platforms.push_back(firstPlat);
+
+    float lastX = playerX;
+    float lastY = startPlatformY;
+
+    for (int i = 0; i < Constants::INITIAL_PLATFORM_COUNT; i ++) {
+        float deltaY = distHeight(gen);
+        float deltaX = distXOffset(gen);
+
+        float newY = lastY - deltaY;
+        float newX = lastX + deltaX;
+
+        if (newX < 0)
+            newX = 0;
+        if (newX > Constants::WINDOW_WIDTH)
+            newX = Constants::WINDOW_WIDTH - Constants::PLATFORM_WIDTH;
+
+        double prob = distType(gen);
+        Platform* p = nullptr;
+
+        if (prob < 0.7) {
+            p = new Platform(newX, newY);
+
+            if (springChance(gen) < 0.3)
+                p->setOnSpring();
+        }
+
+        else if (prob < 0.85) {
+            p = new MovingPlatform(newX, newY);
+        }
+
+        else {
+            p = new BreakablePlatform(newX, newY);
+        }
+        
+        platforms.push_back(p);
+        
+        lastX = newX;
+        lastY = newY;
     }
 
-    platforms.push_back(new MovingPlatform(50, 300));
-    platforms.push_back(new MovingPlatform(150, 100));
-    
-    platforms.push_back(new BreakablePlatform(300, 150));
-
-
-    Platform* platform = new Platform(10, 200);
-    platform->setOnSpring();
-    platforms.push_back(platform);
 }
 
 void Game::restart() {

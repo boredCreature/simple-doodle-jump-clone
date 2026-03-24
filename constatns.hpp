@@ -18,6 +18,7 @@ namespace Constants {
     // platform
     const float PLATFORM_WIDTH = 80.f;
     const float PLATFORM_HEIGHT = 20.f;
+    const int INITIAL_PLATFORM_COUNT = 20;
 
     // spring on platform
     const float SPRING_WIDTH = 20.f;
@@ -25,7 +26,7 @@ namespace Constants {
 
     // physics formula for maximum jump calculated off of jump speed and gravity
     const float MAX_PLATFORM_GAP = (JUMP_SPEED * JUMP_SPEED) / (2 * GRAVITY);
-    const float MIN_PLATFORM_GAP = 80.f;
+    const float MIN_PLATFORM_GAP = 30.f;
     // physics formula for maxmimum air time when jumping off of a platform
     const float MAX_AIR_TIME = 2 * (-JUMP_SPEED / GRAVITY);
     // another phsyics formula 
