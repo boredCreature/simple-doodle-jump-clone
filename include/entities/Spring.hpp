@@ -1,22 +1,19 @@
 #pragma once
 
 #include "SFML/Graphics.hpp"
+#include "entities/Entity.hpp"
 
 class Player;
 
 
-class Spring {
+class Spring : public Entity{
 public:
     Spring(float x, float y);
-    void render(sf::RenderWindow& window);
+    void update(float dt);
     void move(float x, float y);
     void handleCollision(Player& player);
     void reset();
-    void setPosition(float x, float y);
-    sf::FloatRect getLocalBounds();
-    sf::FloatRect getBounds();
 private:
-    sf::RectangleShape rect;
     bool wasColliding = false;
 
 

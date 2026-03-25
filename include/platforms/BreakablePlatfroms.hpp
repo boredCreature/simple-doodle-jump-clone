@@ -1,4 +1,4 @@
-#include "Platform.hpp"
+#include "platforms/Platform.hpp"
 class Player;
 
 class BreakablePlatform : public Platform {

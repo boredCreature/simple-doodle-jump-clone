@@ -2,11 +2,11 @@
 #define GAME_HPP
 
 #include <SFML/Graphics.hpp>
-#include "Player.hpp"
-#include "Platform.hpp"
-#include "CollisionSystem.hpp"
-#include "Enemy.hpp"
-#include "constatns.hpp"
+#include "entities/Player.hpp"
+#include "platforms/Platform.hpp"
+#include "systems/CollisionSystem.hpp"
+#include "enemies/Enemy.hpp"
+#include "config/Constatns.hpp"
 #include <vector>
 #include <string>
 

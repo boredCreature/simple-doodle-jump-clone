@@ -1,16 +1,17 @@
-#include "Player.hpp"
-#include "constatns.hpp"
+#include "entities/Player.hpp"
+#include "config/Constatns.hpp"
 
-Player::Player(float x, float y)
+Player::Player(float x, float y) :
+    Entity(x, y)
 {
     image.loadFromFile("assets/player.png");
     image.createMaskFromColor(sf::Color::White);
-    playerTexture.loadFromImage(image);
-    playerSprite.setTexture(playerTexture);
-    float scaleX = Constants::PLAYER_WIDTH / playerSprite.getLocalBounds().width;
-    float scaleY = Constants::PLAYER_HEIGHT / playerSprite.getLocalBounds().height;
-    playerSprite.scale(scaleX, scaleY);
-    reset(x, y);
+    texture.loadFromImage(image);
+    sprite.setTexture(texture);
+    float scaleX = Constants::PLAYER_WIDTH / sprite.getLocalBounds().width;
+    float scaleY = Constants::PLAYER_HEIGHT / sprite.getLocalBounds().height;
+    sprite.scale(scaleX, scaleY);
+    initPlayer();
 }
 
 void Player::handle_input() {
@@ -26,18 +27,9 @@ void Player::handle_input() {
 
 void Player::update(float dt) {
     velocity.y += gravity * dt;
-    previousPos = playerSprite.getPosition();
-    playerSprite.move(velocity * dt);
+    previousPos = sprite.getPosition();
+    sprite.move(velocity * dt);
     wrap();
-}
-
-
-void Player::render(sf::RenderWindow& window) {
-    window.draw(playerSprite);
-}
-
-sf::FloatRect Player::getBounds() {
-    return playerSprite.getGlobalBounds();
 }
 
 void Player::jump() {
@@ -49,21 +41,21 @@ void Player::springJump() {
 }
 
 void Player::wrap() {
-    float length = playerTexture.getSize().x;
-    if (playerSprite.getPosition().x + length < 0) {
-        playerSprite.setPosition(Constants::WINDOW_WIDTH, playerSprite.getPosition().y);
+    float length = texture.getSize().x;
+    if (sprite.getPosition().x + length < 0) {
+        sprite.setPosition(Constants::WINDOW_WIDTH, sprite.getPosition().y);
     }
 
-    if (playerSprite.getPosition().x > Constants::WINDOW_WIDTH) {
-        playerSprite.setPosition(-length, playerSprite.getPosition().y);
+    if (sprite.getPosition().x > Constants::WINDOW_WIDTH) {
+        sprite.setPosition(-length, sprite.getPosition().y);
     }
 }
 
-void Player::reset(float x, float y) {
+void Player::initPlayer() {
     velocity = sf::Vector2f(0.f, 0.f);
     speed = Constants::HORIZENTAL_SPEED;
     gravity = Constants::GRAVITY;
-    playerSprite.setPosition(x, y);
+    sprite.setPosition(Constants::PLAYER_INITIAL_POS);
 }
 
 void Player::addScore(float amount) {
@@ -76,14 +68,6 @@ float Player::getVelY() {
 
 sf::Vector2f Player::getPrivousPos() {
     return previousPos;
-}
-
-void Player::setPosition(float x, float y) {
-    playerSprite.setPosition(sf::Vector2f(x, y));
-}
-
-sf::Vector2f Player::getPosition() {
-    return playerSprite.getPosition();
 }
 
 

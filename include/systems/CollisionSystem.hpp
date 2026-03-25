@@ -1,8 +1,8 @@
 #ifndef COLLISIONSYSTEM_HPP
 #define COLLISIONSYSTEM_HPP
 
-#include "Platform.hpp"
-#include "Player.hpp"
+#include "platforms/Platform.hpp"
+#include "entities/Player.hpp"
 #include <vector>
 
 class CollisionSystem {
