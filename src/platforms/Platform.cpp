@@ -5,16 +5,13 @@
 #include <iostream>
 
 Platform::Platform(float x, float y) {
-    texture.loadFromFile("assets/normal_platform.png");
-    sprite.setTexture(texture);
-    float scaleX = Constants::PLATFORM_WIDTH / sprite.getLocalBounds().width;
-    float scaleY = Constants::PLATFORM_HEIGHT / sprite.getLocalBounds().height;
-    sprite.setScale(scaleX, scaleY);
     sprite.setPosition(x, y);
 }
 
-Platform::~Platform() {
 
+Platform::~Platform() {
+    if (spring != nullptr)
+        delete spring;
 }
 
 
@@ -26,10 +23,6 @@ void Platform::render(sf::RenderWindow& window) {
     window.draw(sprite);
     if (spring != nullptr)
         spring->render(window);
-}
-
-void Platform::onLandPlayer(Player& player) {
-    player.jump();
 }
 
 sf::FloatRect Platform::getBounds() {
@@ -63,6 +56,9 @@ void Platform::handleSpringCollision(Player& player) {
     }
 }
 
+void Platform::onLandPlayer(Player& player) {
+    player.jump();
+}
 
 sf::Vector2f Platform::getPosition() {
     return sprite.getPosition();

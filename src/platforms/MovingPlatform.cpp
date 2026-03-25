@@ -7,6 +7,9 @@ MovingPlatform::MovingPlatform(float x, float y)
 {
     texture.loadFromFile("assets/moving_platform.png");
     sprite.setTexture(texture, true);
+    float scaleX = Constants::PLATFORM_WIDTH / sprite.getLocalBounds().width;
+    float scaleY = Constants::PLATFORM_HEIGHT / sprite.getLocalBounds().height;
+    sprite.setScale(scaleX, scaleX);
     speed = 80.f;
 }
 

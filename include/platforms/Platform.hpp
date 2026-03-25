@@ -10,7 +10,7 @@ class Platform {
 public:
     Platform(float x, float y);
     virtual ~Platform();
-    virtual void update(float dt);
+    virtual void update(float dt) = 0;
     void render(sf::RenderWindow& window);
     void move(float x, float y);
     virtual void onLandPlayer(Player& player);

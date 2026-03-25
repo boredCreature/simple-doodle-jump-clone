@@ -12,8 +12,6 @@ private:
 
     // states
     bool isBroke;
-    
-    sf::Texture brokenTexture;
     float fallSpeed;
 
 };

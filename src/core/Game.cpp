@@ -5,6 +5,7 @@
 #include "utils/Utils.hpp"
 #include "platforms/MovingPlatform.hpp"
 #include "platforms/BreakablePlatfroms.hpp"
+#include "platforms/NormalPlatform.hpp"
 using namespace std;
 
 Game::Game() :
@@ -59,7 +60,7 @@ void Game::genPlatforms() {
 
     float startPlatformY = playerY + 30.f;
 
-    Platform* firstPlat = new Platform(playerX, startPlatformY);
+    Platform* firstPlat = new NormalPlatform(playerX, startPlatformY);
     platforms.push_back(firstPlat);
 
     float lastX = playerX;
@@ -81,7 +82,7 @@ void Game::genPlatforms() {
         Platform* p = nullptr;
 
         if (prob < 0.7) {
-            p = new Platform(newX, newY);
+            p = new NormalPlatform(newX, newY);
 
             if (springChance(gen) < 0.3)
                 p->setOnSpring();
