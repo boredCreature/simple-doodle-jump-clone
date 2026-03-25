@@ -1,5 +1,5 @@
-#include "MovingPlatform.hpp"
-#include "constatns.hpp"
+#include "platforms/MovingPlatform.hpp"
+#include "config/Constatns.hpp"
 
 
 MovingPlatform::MovingPlatform(float x, float y)

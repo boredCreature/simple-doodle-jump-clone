@@ -1,7 +1,7 @@
-#include "Platform.hpp"
-#include "Player.hpp"
-#include "constatns.hpp"
-#include "Spring.hpp"
+#include "platforms/Platform.hpp"
+#include "entities/Player.hpp"
+#include "config/Constatns.hpp"
+#include "entities/Spring.hpp"
 #include <iostream>
 
 Platform::Platform(float x, float y) {

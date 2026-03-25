@@ -1,4 +1,4 @@
-#include "GreenMonster.hpp"
+#include "enemies/GreenMonster.hpp"
 
 GreenMonster::GreenMonster(sf::Texture& texture, sf::Vector2f position)
     : Enemy(texture, position)

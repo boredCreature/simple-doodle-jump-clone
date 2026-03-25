@@ -1,5 +1,5 @@
-#include "Utils.hpp"
-#include "constatns.hpp"
+#include "utils/Utils.hpp"
+#include "config/Constatns.hpp"
 
 void centerTextOrigin(sf::Text& text) {
     sf::FloatRect textBounds = text.getLocalBounds();

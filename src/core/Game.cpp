@@ -1,10 +1,10 @@
 #include <iostream>
 #include <random>
-#include "Game.hpp"
-#include "constatns.hpp"
-#include "Utils.hpp"
-#include "MovingPlatform.hpp"
-#include "BreakablePlatfroms.hpp"
+#include "core/Game.hpp"
+#include "config/Constatns.hpp"
+#include "utils/Utils.hpp"
+#include "platforms/MovingPlatform.hpp"
+#include "platforms/BreakablePlatfroms.hpp"
 using namespace std;
 
 Game::Game() :
@@ -104,7 +104,7 @@ void Game::genPlatforms() {
 }
 
 void Game::restart() {
-    player.reset(Constants::PLAYER_INITIAL_POS.x, Constants::PLAYER_INITIAL_POS.y);
+    player.initPlayer();
     for (Platform* plat : platforms) {
         delete plat;
     }

@@ -1,33 +1,29 @@
-#include "Spring.hpp"
-#include "Player.hpp"
-#include "constatns.hpp"
+#include "entities/Spring.hpp"
+#include "entities/Player.hpp"
+#include "config/Constatns.hpp"
 #include <iostream>
 
-Spring::Spring(float x, float y) {
-    rect.setSize(sf::Vector2f(Constants::SPRING_WIDTH, Constants::SPRING_HEIGHT));
-    rect.setFillColor(sf::Color::Yellow);
-    rect.setPosition(x, y);
-    rect.setOrigin(
+Spring::Spring(float x, float y) :
+    Entity(x, y)
+{
+    float scaleX = Constants::SPRING_WIDTH / sprite.getLocalBounds().width;
+    float scaleY = Constants::SPRING_HEIGHT / sprite.getLocalBounds().height;
+    sprite.setScale(scaleX, scaleY);
+    sprite.setOrigin(
         getLocalBounds().left + getLocalBounds().width / 2.f,
         getLocalBounds().top + getLocalBounds().height / 2.f
     );
-    
 }
 
-void Spring::move(float x, float y) {
-    rect.move(sf::Vector2f(x, y));
-}
+void Spring::update(float dt) {
 
-
-void Spring::render(sf::RenderWindow& window) {
-    window.draw(rect);
 }
 
 void Spring::handleCollision(Player& player) {
-    bool isColliding = getBounds().intersects(player.getBounds());
+    bool isColliding = getGlobalBounds().intersects(player.getGlobalBounds());
 
     float playerPrevBottom = player.getPrivousPos().y + Constants::PLATFORM_HEIGHT;
-    float springTop = getBounds().top;
+    float springTop = getGlobalBounds().top;
 
     if (player.getVelY() > 0 and playerPrevBottom < springTop) {
         if (isColliding && !wasColliding) {
@@ -37,20 +33,11 @@ void Spring::handleCollision(Player& player) {
     }
 }
 
+void Spring::move(float x, float y) {
+    sprite.move(x, y);
+}
+
 void Spring::reset() {
     wasColliding = false;
 }
 
-sf::FloatRect Spring::getLocalBounds() {
-    return rect.getLocalBounds();
-}
-
-
-sf::FloatRect Spring::getBounds() {
-    return rect.getGlobalBounds();
-}
-
-
-void Spring::setPosition(float x, float y) {
-    rect.setPosition(sf::Vector2f(x, y));
-} 

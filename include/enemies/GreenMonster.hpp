@@ -1,4 +1,4 @@
-#include "Enemy.hpp"
+#include "enemies/Enemy.hpp"
 
 #include "SFML/Graphics.hpp"
 

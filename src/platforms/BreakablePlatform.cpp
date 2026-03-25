@@ -1,7 +1,7 @@
-#include "BreakablePlatfroms.hpp"
-#include "CollisionSystem.hpp"
-#include "constatns.hpp"
-#include "Player.hpp"
+#include "platforms/BreakablePlatfroms.hpp"
+#include "systems/CollisionSystem.hpp"
+#include "config/Constatns.hpp"
+#include "entities/Player.hpp"
 
 BreakablePlatform::BreakablePlatform(float x, float y)
     : Platform(x, y)

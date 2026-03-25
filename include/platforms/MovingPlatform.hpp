@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Platform.hpp"
+#include "platforms/Platform.hpp"
 
 class MovingPlatform : public Platform {
 public:
