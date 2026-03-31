@@ -6,6 +6,8 @@
 Spring::Spring(float x, float y) :
     Entity(x, y)
 {
+    texture.loadFromFile("assets/spring.png");
+    sprite.setTexture(texture);
     float scaleX = Constants::SPRING_WIDTH / sprite.getLocalBounds().width;
     float scaleY = Constants::SPRING_HEIGHT / sprite.getLocalBounds().height;
     sprite.setScale(scaleX, scaleY);

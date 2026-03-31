@@ -6,6 +6,8 @@
 #include "platforms/MovingPlatform.hpp"
 #include "platforms/BreakablePlatfroms.hpp"
 #include "platforms/NormalPlatform.hpp"
+#include "enemies/Enemy.hpp"
+#include "enemies/GreenMonster.hpp"
 using namespace std;
 
 Game::Game() :
@@ -17,12 +19,17 @@ Game::Game() :
     genPlatforms();
     textsInit();
     gameOver = false;
+    nextEnemySpawnHeight = 2000.f;
 
 }
 
 Game::~Game() {
     for (Platform* plat : platforms) {
         delete plat;
+    }
+
+    for (Enemy* enemy : enemies) {
+        delete enemy;
     }
 }
 
@@ -104,6 +111,38 @@ void Game::genPlatforms() {
 
 }
 
+
+void Game::trySpawnEnemy() {
+    const int MAX_ENEMIES = 1;
+
+    if (enemies.size() >= MAX_ENEMIES)
+        return;
+
+    if (distanceTraveled > nextEnemySpawnHeight) {
+
+        float x = rand() % (int)(Constants::WINDOW_WIDTH - Constants::PLATFORM_WIDTH);
+        float y = -300.f;
+        GreenMonster* enemy = new GreenMonster(x, y);
+
+        enemies.push_back(enemy);
+
+        platforms.push_back(enemy->getLeftPlatform());
+        platforms.push_back(enemy->getRightPlatform());
+
+        float gap = 1500 + rand() % 1000;
+        nextEnemySpawnHeight += gap;
+    }    
+}
+
+void Game::cleanUpEnemies() {
+    for (int i = enemies.size() - 1; i >=0; i --) {
+        if (enemies[i]->getPosition().y > Constants::WINDOW_HEIGHT) {
+            delete enemies[i];
+
+            enemies.erase(enemies.begin() + i);
+        }
+    }
+}
 void Game::restart() {
     player.initPlayer();
     for (Platform* plat : platforms) {
@@ -112,6 +151,8 @@ void Game::restart() {
     platforms.clear();
     genPlatforms();
     gameOver = false;
+    distanceTraveled = 0;
+    nextEnemySpawnHeight = 2000.f;
 }
 
 
@@ -150,8 +191,12 @@ void Game::update(float dt) {
     for (Platform* plat : platforms) {
         plat->update(dt);
     }
+    for (Enemy* enemy : enemies) {
+        enemy->update(dt);
+    }
+    trySpawnEnemy();
+    cleanUpEnemies();
     checkGameOver();
-    
 }
 
 void Game::render() {
@@ -161,6 +206,11 @@ void Game::render() {
     for (auto* platform : platforms) {
         platform->render(window);
     }
+
+    for (auto* enemy : enemies) {
+        enemy->render(window);
+    }
+
     player.render(window);
     UIRender();
     if (gameOver) 
@@ -177,17 +227,31 @@ void Game::UIRender() {
 
 void Game::handle_scroll() {
     if (player.getPosition().y < Constants::SCREEN_MIDDLE) {
-        float height_diff = Constants::SCREEN_MIDDLE - player.getPosition().y;
-        player.addScore(height_diff);
-        for (auto* plat : platforms) {
-
-            if (height_diff > 0)
-                plat->move(0, height_diff);
-
-            if (plat->getPosition().y > Constants::WINDOW_HEIGHT) 
-                regenPlatform(plat, platforms);
-        }
+        float heightDiff = Constants::SCREEN_MIDDLE - player.getPosition().y;
+        distanceTraveled += heightDiff;
+        player.addScore(heightDiff);
+        scrollPlatforms(heightDiff);
+        scrollEnemies(heightDiff);
         player.setPosition(player.getPosition().x, Constants::SCREEN_MIDDLE);
+    }
+}
+
+void Game::scrollPlatforms(float heightDiff) {
+    for (auto* plat : platforms) {
+
+        if (heightDiff > 0)
+            plat->move(0, heightDiff);
+
+        if (plat->getPosition().y > Constants::WINDOW_HEIGHT)
+                regenPlatform(plat, platforms);;
+    }    
+}
+
+void Game::scrollEnemies(float heightDiff) {
+    for (auto* enemy : enemies) {
+        if (heightDiff > 0) {
+            enemy->move(0, heightDiff);
+        }
     }
 }
 
@@ -241,12 +305,12 @@ void Game::showText(sf::Text& text, string message, int charSize, sf::Vector2f p
 void Game::renderGameOver() {
 
     gameOverText.setString("GAME OVER!");
-    centerTextOrigin(gameOverText);
+    Utils::centerTextOrigin(gameOverText);
     gameOverText.setPosition(Constants::WINDOW_WIDTH / 2.f, Constants::WINDOW_HEIGHT / 2.f);
 
 
     gameOverScoreText.setString("SCORE: " + to_string(player.getScore()));
-    centerTextOrigin(gameOverScoreText);
+    Utils::centerTextOrigin(gameOverScoreText);
     gameOverScoreText.setPosition(300, 100);
     
     window.clear();

@@ -1,21 +1,46 @@
 #include "enemies/GreenMonster.hpp"
+#include "config/Constatns.hpp"
+#include "utils/Utils.hpp"
+#include "platforms/NormalPlatform.hpp"
+#include <iostream>
 
-GreenMonster::GreenMonster(sf::Texture& texture, sf::Vector2f position)
-    : Enemy(texture, position)
-{
-    verticalSpeed = 10.f;
+GreenMonster::GreenMonster(float x, float y)
+    : Enemy(sf::Vector2f(x, y))
+{   
+    image.loadFromFile("assets/green_monster.png");
+    image.createMaskFromColor(sf::Color::White);
+    texture.loadFromImage(image);
+    sprite.setTexture(texture);
+    Utils::scaleSprite(sprite, 
+                       Constants::GREEN_MONSTER_WIDTH, Constants::GREEN_MONSTER_HEIGHT);
+    verticalSpeed = 25.f;
     movementLimit = 20.f;
+    movementAmount = 0;
+
+    // creating green monster platforms
+    leftPlatform = new NormalPlatform(x, y + Constants::GREEN_MONSTER_HEIGHT + movementLimit);
+    rightPlatform = new NormalPlatform(x + Constants::PLATFORM_WIDTH, y + Constants::GREEN_MONSTER_HEIGHT + movementLimit);
 }
 
 void GreenMonster::update(float dt) {
-    float movementUp = 0;
-    sprite.move(0, -verticalSpeed * dt);
-    movementUp += verticalSpeed * dt;
-    if (movementUp >= movementLimit) {
-        sprite.move(0, verticalSpeed * dt);
-    }
+    sprite.move(0, verticalSpeed * dt);
+    movementAmount += verticalSpeed * dt;
+    if (abs(movementAmount) >= movementLimit)
+        verticalSpeed = -verticalSpeed;
 }
 
 void GreenMonster::render(sf::RenderWindow& window) {
     window.draw(sprite);
+}
+
+void GreenMonster::move(float x, float y) {
+    sprite.move(x, y);
+}
+
+Platform* GreenMonster::getLeftPlatform() {
+    return leftPlatform;
+}
+
+Platform* GreenMonster::getRightPlatform() {
+    return rightPlatform;
 }

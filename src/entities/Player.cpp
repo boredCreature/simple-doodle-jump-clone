@@ -55,6 +55,7 @@ void Player::initPlayer() {
     velocity = sf::Vector2f(0.f, 0.f);
     speed = Constants::HORIZENTAL_SPEED;
     gravity = Constants::GRAVITY;
+    score = 0;
     sprite.setPosition(Constants::PLAYER_INITIAL_POS);
 }
 

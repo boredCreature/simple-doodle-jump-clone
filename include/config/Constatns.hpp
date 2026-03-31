@@ -20,6 +20,10 @@ namespace Constants {
     const float PLATFORM_HEIGHT = 20.f;
     const int INITIAL_PLATFORM_COUNT = 20;
 
+    // Enemies
+    const float GREEN_MONSTER_WIDTH = 150.f;
+    const float GREEN_MONSTER_HEIGHT = 51.632;
+
     // spring on platform
     const float SPRING_WIDTH = 20.f;
     const float SPRING_HEIGHT = 30.f;
