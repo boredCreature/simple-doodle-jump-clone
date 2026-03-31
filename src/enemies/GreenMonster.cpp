@@ -22,6 +22,11 @@ GreenMonster::GreenMonster(float x, float y)
     rightPlatform = new NormalPlatform(x + Constants::PLATFORM_WIDTH, y + Constants::GREEN_MONSTER_HEIGHT + movementLimit);
 }
 
+GreenMonster::~GreenMonster() {
+    delete leftPlatform;
+    delete rightPlatform;
+}
+
 void GreenMonster::update(float dt) {
     sprite.move(0, verticalSpeed * dt);
     movementAmount += verticalSpeed * dt;
@@ -31,11 +36,17 @@ void GreenMonster::update(float dt) {
 
 void GreenMonster::render(sf::RenderWindow& window) {
     window.draw(sprite);
+    leftPlatform->render(window);
+    rightPlatform->render(window);
 }
 
 void GreenMonster::move(float x, float y) {
     sprite.move(x, y);
+    leftPlatform->move(x, y);
+    rightPlatform->move(x, y);
 }
+
+
 
 Platform* GreenMonster::getLeftPlatform() {
     return leftPlatform;
@@ -44,3 +55,4 @@ Platform* GreenMonster::getLeftPlatform() {
 Platform* GreenMonster::getRightPlatform() {
     return rightPlatform;
 }
+

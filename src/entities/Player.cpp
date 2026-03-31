@@ -40,6 +40,15 @@ void Player::springJump() {
     velocity.y = - 800.f;
 }
 
+void Player::onEnemyJump() {
+    velocity.y = - 800.f;
+}
+
+void Player::fall() {
+    velocity.y = 300.f;
+}
+
+
 void Player::wrap() {
     float length = texture.getSize().x;
     if (sprite.getPosition().x + length < 0) {
@@ -56,6 +65,7 @@ void Player::initPlayer() {
     speed = Constants::HORIZENTAL_SPEED;
     gravity = Constants::GRAVITY;
     score = 0;
+    isFallingAfterEnemyCollision = false;
     sprite.setPosition(Constants::PLAYER_INITIAL_POS);
 }
 
@@ -71,4 +81,11 @@ sf::Vector2f Player::getPrivousPos() {
     return previousPos;
 }
 
+void Player::fallAfterEnemy() {
+    isFallingAfterEnemyCollision = true;
+    fall();
+}
 
+bool Player::isFallingAfterEnemy() {
+    return isFallingAfterEnemyCollision;
+}

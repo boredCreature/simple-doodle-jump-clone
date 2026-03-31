@@ -5,7 +5,8 @@
 
 class Entity {
 public:
-    Entity(float x, float y);
+    Entity(float x, float y);   
+    virtual ~Entity() = default;
     virtual void update(float dt) = 0;
     void render(sf::RenderWindow& window);
 

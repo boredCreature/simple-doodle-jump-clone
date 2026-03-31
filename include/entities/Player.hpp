@@ -11,12 +11,16 @@ public:
     virtual void update(float dt);
     void jump();
     void springJump();
+    void onEnemyJump();
+    void fall();
     void wrap();
     void initPlayer();
     void addScore(float amount);
     float getVelY();
     sf::Vector2f getPrivousPos();
     int getScore() {return score; }
+    void fallAfterEnemy();
+    bool isFallingAfterEnemy();
 private:
     sf::Image image;
     sf::Vector2f velocity;
@@ -24,6 +28,7 @@ private:
     float speed;
     float gravity;
     float score = 0;
+    bool isFallingAfterEnemyCollision;
     
 };
 
