@@ -23,7 +23,7 @@ private:
     sf::Vector2f previousPos;
     float speed;
     float gravity;
-    float score;
+    float score = 0;
     
 };
 

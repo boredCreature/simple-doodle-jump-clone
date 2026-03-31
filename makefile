@@ -9,7 +9,7 @@ OBJDIR = build/obj
 DEPDIR = build/dep
 
 OBJ = $(SRC:src/%.cpp=$(OBJDIR)/%.o)
-DEPS = $(SRC:src/%.cpp=$(DEPDIR)/%.d)
+DEP = $(SRC:src/%.cpp=$(DEPDIR)/%.d)
 
 TARGET = doodle_jump
 
@@ -21,10 +21,10 @@ $(OBJDIR)/%.o: src/%.cpp
 	@mkdir -p $(dir $(DEPDIR)/$*.d)
 	$(CXX) $(CXXFLAGS) -c $< -o $@ -MF $(DEPDIR)/$*.d
 
--include $(DEPS)
+-include $(DEP)
 
 clean:
-	rm -f $(OBJ) $(DEPS) doodle_jump
+	rm -f $(OBJ) $(DEP) doodle_jump
 
 .PHONY: clean
 

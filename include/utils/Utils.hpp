@@ -3,5 +3,7 @@
 #include <SFML/Graphics.hpp>
 
 
-void centerTextOrigin(sf::Text& text);
-
+namespace Utils {
+    void centerTextOrigin(sf::Text& text);
+    void scaleSprite(sf::Sprite& sprite, float width, float height);
+}

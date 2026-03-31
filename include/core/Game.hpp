@@ -32,6 +32,8 @@ private:
     void genPlatforms();
 
     void handle_scroll();
+    void scrollPlatforms(float heightDiff);
+    void scrollEnemies(float hieghtDiff);
     void regenPlatform(Platform* plat, std::vector<Platform*>& platforms);
     sf::Vector2f findTheHighestPlatPos(std::vector<Platform*>& platforms);
 
@@ -58,6 +60,14 @@ private:
 
     sf::Texture backgroundTexture;
     sf::Sprite background;
+
+    float distanceTraveled = 0;
+
+    // for enemies
+    void trySpawnEnemy();
+    void cleanUpEnemies();
+
+    float nextEnemySpawnHeight;
 };
 
 
