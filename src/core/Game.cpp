@@ -111,44 +111,37 @@ void Game::genPlatforms() {
 
 }
 
-
 void Game::trySpawnEnemy() {
-    const int MAX_ENEMIES = 1;
+    if (distanceTraveled >= nextEnemySpawnHeight) {
+        float x = rand() % (int)(Constants::WINDOW_WIDTH - Constants::GREEN_MONSTER_WIDTH);
+        float y = - 300.f;
 
-    if (enemies.size() >= MAX_ENEMIES)
-        return;
-
-    if (distanceTraveled > nextEnemySpawnHeight) {
-
-        float x = rand() % (int)(Constants::WINDOW_WIDTH - Constants::PLATFORM_WIDTH);
-        float y = -300.f;
-        GreenMonster* enemy = new GreenMonster(x, y);
-
-        enemies.push_back(enemy);
-
-        platforms.push_back(enemy->getLeftPlatform());
-        platforms.push_back(enemy->getRightPlatform());
-
+        GreenMonster* greenMonster1 = new GreenMonster(x, y);
+        enemies.push_back(greenMonster1);
         float gap = 1500 + rand() % 1000;
         nextEnemySpawnHeight += gap;
-    }    
+    }
 }
 
 void Game::cleanUpEnemies() {
-    for (int i = enemies.size() - 1; i >=0; i --) {
+    for (int i = enemies.size() - 1; i >= 0; i --) {
         if (enemies[i]->getPosition().y > Constants::WINDOW_HEIGHT) {
             delete enemies[i];
-
             enemies.erase(enemies.begin() + i);
         }
     }
 }
+
 void Game::restart() {
     player.initPlayer();
     for (Platform* plat : platforms) {
         delete plat;
     }
     platforms.clear();
+    for (Enemy* enemy : enemies) {
+        delete enemy;
+    }
+    enemies.clear();
     genPlatforms();
     gameOver = false;
     distanceTraveled = 0;
@@ -166,6 +159,7 @@ void Game::run() {
             handle_scroll();
             CollisionSystem::resolvePlayerSpring(player, platforms);
             CollisionSystem::resolvePlayerPlatforms(player, platforms);
+            CollisionSystem::resolvePlayerEnemy(player, enemies);
         }
         else {
             if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) {
@@ -316,4 +310,13 @@ void Game::renderGameOver() {
     window.clear();
     window.draw(gameOverText);
     window.draw(gameOverScoreText);
+}
+
+
+void Game::removePlatform(Platform* p) {
+    for (int i = platforms.size() - 1; i >= 0; i--) {
+        if (platforms[i] == p) {
+            platforms.erase(platforms.begin() + i);
+        }
+    }
 }

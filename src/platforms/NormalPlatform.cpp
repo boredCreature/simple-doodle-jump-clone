@@ -12,6 +12,12 @@ NormalPlatform::NormalPlatform(float x, float y)
     sprite.setScale(scaleX, scaleY);
 }
 
+NormalPlatform::~NormalPlatform() {
+    if (spring != nullptr) {
+        delete spring;
+    }
+}
+
 void NormalPlatform::update(float dt) {
 
 }

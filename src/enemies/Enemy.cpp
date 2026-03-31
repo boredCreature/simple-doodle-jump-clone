@@ -18,10 +18,15 @@ void Enemy::move(float x, float y) {
     sprite.move(x, y);
 }
 
+
 sf::FloatRect Enemy::getSize() {
     return sprite.getGlobalBounds();
 }
 
 sf::Vector2f Enemy::getPosition() {
     return sprite.getPosition();
+}
+
+sf::FloatRect Enemy::getBounds() {
+    return sprite.getGlobalBounds();
 }

@@ -2,9 +2,9 @@
 #define PLATFORM_HPP
 
 #include <SFML/Graphics.hpp>
+#include "entities/Spring.hpp"
 
 class Player;
-class Spring;
 
 class Platform {
 public:
@@ -25,8 +25,8 @@ public:
 protected:
     sf::Texture texture;
     sf::Sprite sprite;
-private:
     Spring* spring = nullptr;
+private:
 
 };
 

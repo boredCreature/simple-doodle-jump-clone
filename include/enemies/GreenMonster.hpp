@@ -9,6 +9,7 @@ class Platform;
 class GreenMonster : public Enemy {
 public:
     GreenMonster(float x, float y);
+    virtual ~GreenMonster();
     virtual void update(float dt) override;
     virtual void render(sf::RenderWindow& window);
     void setPlatformsUnder(float initPosX, float initPosY);

@@ -68,6 +68,8 @@ private:
     void cleanUpEnemies();
 
     float nextEnemySpawnHeight;
+
+    void removePlatform(Platform* p);
 };
 
 

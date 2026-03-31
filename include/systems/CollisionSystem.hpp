@@ -3,6 +3,7 @@
 
 #include "platforms/Platform.hpp"
 #include "entities/Player.hpp"
+#include "enemies/Enemy.hpp"
 #include <vector>
 
 class CollisionSystem {
@@ -14,6 +15,11 @@ public:
     static void resolvePlayerSpring(
         Player& player,
         std::vector<Platform*> platforms
+    );
+
+    static void resolvePlayerEnemy(
+        Player& player,
+        std::vector<Enemy*>& enemies
     );
     
 };

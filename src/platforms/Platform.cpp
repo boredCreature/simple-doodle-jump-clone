@@ -10,8 +10,7 @@ Platform::Platform(float x, float y) {
 
 
 Platform::~Platform() {
-    if (spring != nullptr)
-        delete spring;
+
 }
 
 

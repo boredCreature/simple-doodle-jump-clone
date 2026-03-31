@@ -11,6 +11,7 @@ public:
     virtual void move(float x, float y);
     sf::FloatRect getSize();
     sf::Vector2f getPosition();
+    sf::FloatRect getBounds();
     
 protected:
     sf::Texture texture;
