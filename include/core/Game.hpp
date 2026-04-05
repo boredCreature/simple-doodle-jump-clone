@@ -9,7 +9,13 @@
 #include "config/Constatns.hpp"
 #include <vector>
 #include <string>
+#include <random>
 
+struct Range
+{
+    float minX;
+    float maxX;
+};
 
 class Game {
 public:
@@ -66,10 +72,10 @@ private:
     // for enemies
     void trySpawnEnemy();
     void cleanUpEnemies();
-
     float nextEnemySpawnHeight;
-
     void removePlatform(Platform* p);
+    std::mt19937 gen;
+    bool isPlatformSafe(float x, float y);
 };
 
 

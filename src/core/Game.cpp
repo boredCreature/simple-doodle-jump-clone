@@ -19,7 +19,8 @@ Game::Game() :
     genPlatforms();
     textsInit();
     gameOver = false;
-    nextEnemySpawnHeight = 2000.f;
+    nextEnemySpawnHeight = 3500.f;
+    gen.seed(std::random_device{}());
 
 }
 
@@ -55,10 +56,9 @@ void Game::textsInit() {
 
 void Game::genPlatforms() {
     std::random_device rd;
-    std::mt19937 gen(rd());
+    
 
     std::uniform_real_distribution<> distHeight(Constants::MIN_PLATFORM_GAP, Constants::MAX_PLATFORM_GAP);
-    std::uniform_real_distribution<> distXOffset(-Constants::MAX_HORIZENTAL_MOVE, Constants::MAX_HORIZENTAL_MOVE);
     std::uniform_real_distribution<> springChance(0, 1);
     std::uniform_real_distribution<> distType(0, 1);
 
@@ -75,10 +75,9 @@ void Game::genPlatforms() {
 
     for (int i = 0; i < Constants::INITIAL_PLATFORM_COUNT; i ++) {
         float deltaY = distHeight(gen);
-        float deltaX = distXOffset(gen);
-
+   
         float newY = lastY - deltaY;
-        float newX = lastX + deltaX;
+        float newX = rand() % (int)(Constants::WINDOW_WIDTH - Constants::PLATFORM_WIDTH);
 
         if (newX < 0)
             newX = 0;
@@ -118,7 +117,7 @@ void Game::trySpawnEnemy() {
 
         GreenMonster* greenMonster1 = new GreenMonster(x, y);
         enemies.push_back(greenMonster1);
-        float gap = 1500 + rand() % 1000;
+        float gap = 1500 + rand() % 1500;
         nextEnemySpawnHeight += gap;
     }
 }
@@ -253,21 +252,61 @@ void Game::regenPlatform(Platform* plat, std::vector<Platform*>& platforms) {
 
     sf::Vector2f highestPlatPos = findTheHighestPlatPos(platforms);
 
-    float gap = Constants::MIN_PLATFORM_GAP + rand() % (int)(0.7 * Constants::MAX_PLATFORM_GAP);
-    float new_y = highestPlatPos.y - gap;
+    float new_x, new_y;
 
-    float offset = (rand() % (int)(2 * Constants::MAX_HORIZENTAL_MOVE)) 
-                   - Constants::MAX_HORIZENTAL_MOVE;
+    while (true) {
 
-    float new_x = highestPlatPos.x + offset;
+    float gap = Constants::MIN_PLATFORM_GAP +
+                rand() % (int)(0.7 * Constants::MAX_PLATFORM_GAP);
+
+    new_y = highestPlatPos.y - gap;
+
+    float offset =
+        (rand() % (int)(2 * Constants::MAX_HORIZENTAL_MOVE))
+        - Constants::MAX_HORIZENTAL_MOVE;
+
+    new_x = highestPlatPos.x + offset;
 
     float maxX = Constants::WINDOW_WIDTH - Constants::PLATFORM_WIDTH;
 
-    if (new_x < 0) new_x = 0;
-    if (new_x > maxX) new_x = maxX;
+    if (new_x < 0 || new_x > maxX)
+        continue;
+
+    if (isPlatformSafe(new_x, new_y))
+        break;
+}
 
     plat->reset();
     plat->setPosition(new_x, new_y);
+}
+
+
+
+bool Game::isPlatformSafe(float x, float y) {
+    float platLeft = x;
+    float platRight = x + Constants::PLATFORM_WIDTH;
+    float platTop = y;
+    float platBottom = y + Constants::PLATFORM_HEIGHT;
+
+    float movementMarginX = 150.f; 
+    float marginY = 30.f; 
+
+    for (Enemy* enemy : enemies) {
+        sf::FloatRect enemyBounds = enemy->getBounds();
+
+        float dangerLeft = enemyBounds.left - movementMarginX;
+        float dangerRight = enemyBounds.left + enemyBounds.width + movementMarginX;
+        float dangerTop = enemyBounds.top - marginY;
+        float dangerBottom = enemyBounds.top + enemyBounds.height + marginY;
+
+        bool overlapX = (platLeft < dangerRight) && (platRight > dangerLeft);
+        bool overlapY = (platTop < dangerBottom) && (platBottom > dangerTop);
+
+        if (overlapX && overlapY) {
+            return false; 
+        }
+    }
+    return true;
 }
 
 
