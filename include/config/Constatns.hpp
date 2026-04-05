@@ -30,7 +30,7 @@ namespace Constants {
 
     // physics formula for maximum jump calculated off of jump speed and gravity
     const float MAX_PLATFORM_GAP = (JUMP_SPEED * JUMP_SPEED) / (2 * GRAVITY);
-    const float MIN_PLATFORM_GAP = 30.f;
+    const float MIN_PLATFORM_GAP = 45.f;
     // physics formula for maxmimum air time when jumping off of a platform
     const float MAX_AIR_TIME = 2 * (-JUMP_SPEED / GRAVITY);
     // another phsyics formula 

@@ -16,6 +16,10 @@ Player::Player(float x, float y) :
 
 void Player::handle_input() {
 
+    if (isFallingAfterEnemyCollision) {
+        return;
+    }
+
     velocity.x = 0;
 
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right))
