@@ -111,16 +111,73 @@ void Game::genPlatforms() {
 }
 
 void Game::trySpawnEnemy() {
-    if (distanceTraveled >= nextEnemySpawnHeight) {
-        float x = rand() % (int)(Constants::WINDOW_WIDTH - Constants::GREEN_MONSTER_WIDTH);
-        float y = - 300.f;
 
-        GreenMonster* greenMonster1 = new GreenMonster(x, y);
-        enemies.push_back(greenMonster1);
-        float gap = 1500 + rand() % 1500;
-        nextEnemySpawnHeight += gap;
+    if (distanceTraveled < nextEnemySpawnHeight)
+        return;
+
+    std::uniform_real_distribution<float> xDist(
+        0.f,
+        Constants::WINDOW_WIDTH - Constants::GREEN_MONSTER_WIDTH
+    );
+
+    float x, y;
+    y = -300.f;
+
+    bool safe = false;
+
+    // Try multiple times to find a safe spawn
+    for (int attempts = 0; attempts < 15; attempts++) {
+
+        x = xDist(gen);
+
+        safe = true;
+
+        sf::FloatRect enemyBox(
+            x,
+            y,
+            Constants::GREEN_MONSTER_WIDTH,
+            Constants::GREEN_MONSTER_HEIGHT
+        );
+
+        for (Platform* p : platforms) {
+
+            sf::FloatRect plat = p->getBounds();
+
+            const float marginX = 150.f;
+            const float marginY = 80.f;
+
+            float pLeft   = plat.left   - marginX;
+            float pRight  = plat.left + plat.width  + marginX;
+            float pTop    = plat.top    - marginY;
+            float pBottom = plat.top + plat.height + marginY;
+
+            bool overlapX = (enemyBox.left < pRight) &&
+                            (enemyBox.left + enemyBox.width > pLeft);
+
+            bool overlapY = (enemyBox.top < pBottom) &&
+                            (enemyBox.top + enemyBox.height > pTop);
+
+            if (overlapX && overlapY) {
+                safe = false;
+                break;
+            }
+        }
+
+        if (safe) break;
     }
+
+    if (!safe) {
+        // fallback: force a safe x centered
+        x = Constants::WINDOW_WIDTH / 2.f - Constants::GREEN_MONSTER_WIDTH / 2.f;
+    }
+
+    Enemy* monster = new GreenMonster(x, y);
+    enemies.push_back(monster);
+
+    float gap = 1500 + rand() % 1500;
+    nextEnemySpawnHeight += gap;
 }
+
 
 void Game::cleanUpEnemies() {
     for (int i = enemies.size() - 1; i >= 0; i --) {
@@ -283,31 +340,32 @@ void Game::regenPlatform(Platform* plat, std::vector<Platform*>& platforms) {
 
 
 bool Game::isPlatformSafe(float x, float y) {
-    float platLeft = x;
-    float platRight = x + Constants::PLATFORM_WIDTH;
-    float platTop = y;
+
+    float platLeft   = x;
+    float platRight  = x + Constants::PLATFORM_WIDTH;
+    float platTop    = y;
     float platBottom = y + Constants::PLATFORM_HEIGHT;
 
-    float movementMarginX = 150.f; 
-    float marginY = 30.f; 
+    const float marginX = 180.f;     // extended avoidance zone
+    const float marginY = 120.f;
 
     for (Enemy* enemy : enemies) {
-        sf::FloatRect enemyBounds = enemy->getBounds();
+        sf::FloatRect e = enemy->getBounds();
 
-        float dangerLeft = enemyBounds.left - movementMarginX;
-        float dangerRight = enemyBounds.left + enemyBounds.width + movementMarginX;
-        float dangerTop = enemyBounds.top - marginY;
-        float dangerBottom = enemyBounds.top + enemyBounds.height + marginY;
+        float eLeft   = e.left   - marginX;
+        float eRight  = e.left + e.width  + marginX;
+        float eTop    = e.top    - marginY;
+        float eBottom = e.top + e.height + marginY;
 
-        bool overlapX = (platLeft < dangerRight) && (platRight > dangerLeft);
-        bool overlapY = (platTop < dangerBottom) && (platBottom > dangerTop);
+        bool overlapX = (platLeft < eRight) && (platRight > eLeft);
+        bool overlapY = (platTop < eBottom) && (platBottom > eTop);
 
-        if (overlapX && overlapY) {
-            return false; 
-        }
+        if (overlapX && overlapY)
+            return false;
     }
     return true;
 }
+
 
 
 sf::Vector2f Game::findTheHighestPlatPos(vector<Platform*>& platforms) {
