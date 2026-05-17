@@ -13,8 +13,11 @@ public:
     void move(float x, float y);
     void handleCollision(Player& player);
     void reset();
+    void activate();
 private:
     bool wasColliding = false;
+    bool activated = false;
+    float timer = 0.f;
 
 
 };

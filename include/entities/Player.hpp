@@ -22,13 +22,13 @@ public:
     void fallAfterEnemy();
     bool isFallingAfterEnemy();
 private:
-    sf::Image image;
     sf::Vector2f velocity;
     sf::Vector2f previousPos;
     float speed;
     float gravity;
     float score = 0;
     bool isFallingAfterEnemyCollision;
+    sf::Texture leftDoodleTexture;
     
 };
 
