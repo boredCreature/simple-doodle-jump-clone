@@ -8,6 +8,7 @@
 #include "platforms/NormalPlatform.hpp"
 #include "enemies/Enemy.hpp"
 #include "enemies/GreenMonster.hpp"
+#include "enemies/BlueMonster.hpp"
 using namespace std;
 
 Game::Game() :
@@ -167,11 +168,22 @@ void Game::trySpawnEnemy() {
     }
 
     if (!safe) {
-        // fallback: force a safe x centered
-        x = Constants::WINDOW_WIDTH / 2.f - Constants::GREEN_MONSTER_WIDTH / 2.f;
+        return;
+    }   
+
+    std::uniform_real_distribution<float> enemyType(0.f, 1.f);
+
+    Enemy* monster;
+
+    if (enemyType(gen) < 0.5f)
+    {
+        monster = new GreenMonster(x, y);
+    }
+    else
+    {
+        monster = new BlueMonster(x, y);
     }
 
-    Enemy* monster = new GreenMonster(x, y);
     enemies.push_back(monster);
 
     float gap = 1500 + rand() % 1500;
@@ -213,9 +225,10 @@ void Game::run() {
         if (!gameOver) {
             update(dt);
             handle_scroll();
+            CollisionSystem::resolvePlayerEnemy(player, enemies);   
             CollisionSystem::resolvePlayerSpring(player, platforms);
             CollisionSystem::resolvePlayerPlatforms(player, platforms);
-            CollisionSystem::resolvePlayerEnemy(player, enemies);
+
         }
         else {
             if (sf::Keyboard::isKeyPressed(sf::Keyboard::R)) {

@@ -24,6 +24,9 @@ namespace Constants {
     const float GREEN_MONSTER_WIDTH = 150.f;
     const float GREEN_MONSTER_HEIGHT = 51.632;
 
+    const float BLUE_MONSTER_WIDTH = 50;
+    const float BLUE_MONSTER_HEIGHT = 60;
+
     // spring on platform
     const float SPRING_WIDTH = 30.f;
     const float SPRING_HEIGHT = 37.f;
