@@ -4,9 +4,8 @@
 Player::Player(float x, float y) :
     Entity(x, y)
 {
-    image.loadFromFile("assets/player.png");
-    image.createMaskFromColor(sf::Color::White);
-    texture.loadFromImage(image);
+    texture.loadFromFile("assets/right_doodle.png");
+    leftDoodleTexture.loadFromFile("assets/left_doodle.png");
     sprite.setTexture(texture);
     float scaleX = Constants::PLAYER_WIDTH / sprite.getLocalBounds().width;
     float scaleY = Constants::PLAYER_HEIGHT / sprite.getLocalBounds().height;
@@ -22,10 +21,14 @@ void Player::handle_input() {
 
     velocity.x = 0;
 
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right))
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
         velocity.x = speed;
-    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left))
-        velocity.x = -speed;                         
+        sprite.setTexture(texture);
+    }
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
+        velocity.x = -speed;
+        sprite.setTexture(leftDoodleTexture); 
+    }                        
 }
 
 

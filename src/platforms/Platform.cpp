@@ -15,7 +15,9 @@ Platform::~Platform() {
 
 
 void Platform::update(float dt) {
-
+    if (spring != nullptr) {
+        spring->update(dt);
+    }
 }
 
 void Platform::render(sf::RenderWindow& window) {
