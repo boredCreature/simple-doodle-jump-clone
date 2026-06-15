@@ -7,10 +7,7 @@ BlueMonster::BlueMonster(float x, float y)
 {
     texture.loadFromFile("assets/BlueMonster.png");
     sprite.setTexture(texture);
-
-    // فریم اول: حرکت به راست
     sprite.setTextureRect(sf::IntRect(0, 0, 42, 53));
-
     Utils::scaleSprite(sprite, 
                        Constants::BLUE_MONSTER_WIDTH, Constants::BLUE_MONSTER_HEIGHT);
     
@@ -30,8 +27,6 @@ void BlueMonster::update(float dt) {
                            sprite.getPosition().y);
 
         velocity.x = -speed;
-
-        // فریم حرکت به چپ
         sprite.setTextureRect(sf::IntRect(42, 0, 42, 53));
     }
 
@@ -39,8 +34,6 @@ void BlueMonster::update(float dt) {
         sprite.setPosition(0.f, sprite.getPosition().y);
 
         velocity.x = speed;
-
-        // فریم حرکت به راست
         sprite.setTextureRect(sf::IntRect(0, 0, 42, 53));
     }
 }

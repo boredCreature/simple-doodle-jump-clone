@@ -2,7 +2,7 @@
 
 void CollisionSystem::resolvePlayerPlatforms(
     Player& player,
-    std::vector<Platform*> platforms)
+    std::vector<Platform*>& platforms)
 {
     
     if (player.isFallingAfterEnemy()) 
@@ -28,7 +28,7 @@ void CollisionSystem::resolvePlayerPlatforms(
 
 void CollisionSystem::resolvePlayerSpring(
     Player& player,
-    std::vector<Platform*> platforms
+    std::vector<Platform*>& platforms
 )
 
 {
